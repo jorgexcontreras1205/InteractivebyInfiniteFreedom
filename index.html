@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Jorge Contreras — Interactive Web Developer Showcase"/>
+<title>Jorge Contreras | Developer Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════ RESET & TOKENS ═══════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#09090f;--s1:#0f0f1a;--s2:#141425;--s3:#1a1a30;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --accent:#7c6ff7;--accent2:#a78bfa;--accent3:#06d6a0;
+  --hot:#f72585;--warm:#fb8500;--cool:#48cae4;
+  --text:#eeeef5;--muted:#6e6e88;--muted2:#a0a0b8;
+  --font:'Outfit',sans-serif;--mono:'Fira Code',monospace;
+  --r:12px;--ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden;cursor:none}
+
+/* Custom cursor */
+#cursor{position:fixed;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .1s,background .2s,width .2s,height .2s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(124,111,247,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:transform .15s,width .2s,height .2s,border-color .2s}
+body:hover #cursor{opacity:1}
+
+/* Grain */
+body::after{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.028}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+
+/* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+.app{max-width:1280px;margin:0 auto;padding:0 28px 100px}
+
+/* ═══════════════════════════ HERO ═══════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  position:relative;overflow:hidden;padding:60px 0 40px;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 14s ease-in-out infinite alternate}
+.orb1{width:500px;height:500px;background:rgba(124,111,247,.12);top:-100px;right:-60px}
+.orb2{width:350px;height:350px;background:rgba(6,214,160,.09);bottom:-50px;left:-40px;animation-delay:-6s}
+.orb3{width:280px;height:280px;background:rgba(247,37,133,.07);top:30%;left:50%;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.1)}}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(124,111,247,.1);border:1px solid rgba(124,111,247,.3);border-radius:99px;padding:6px 16px;font-size:.72rem;font-weight:600;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.6rem;opacity:0;animation:fadeUp .7s .1s forwards}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-title{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:900;line-height:1.02;letter-spacing:-.03em;margin-bottom:1.2rem;opacity:0;animation:fadeUp .7s .2s forwards}
+.hero-title .line2{color:transparent;-webkit-text-stroke:1px rgba(124,111,247,.6)}
+.hero-title .accent{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.hero-sub{font-size:1.05rem;color:var(--muted2);max-width:560px;line-height:1.8;margin-bottom:2.5rem;font-weight:300;opacity:0;animation:fadeUp .7s .35s forwards}
+
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s .5s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:.75rem 1.5rem;border-radius:var(--r);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s var(--ease);border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#9b8dff);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(124,111,247,.4)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp .7s .65s forwards;flex-wrap:wrap}
+.stat-item{}
+.stat-num{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-label{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════ SECTION BASE ═══════════════════════════ */
+.section{padding:80px 0}
+.sec-header{margin-bottom:2.5rem}
+.sec-eyebrow{font-family:var(--mono);font-size:.7rem;color:var(--accent3);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.6rem}
+.sec-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.sec-sub{color:var(--muted2);font-size:.9rem;margin-top:.5rem;max-width:500px}
+
+/* Panel */
+.panel{background:var(--s1);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.panel-head{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.panel-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.panel-body{padding:22px}
+
+/* ═══════════════════════════ NAV ═══════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 28px;
+  background:rgba(9,9,15,.7);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-weight:800;font-size:1rem;letter-spacing:-.01em;color:var(--text);text-decoration:none}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:.8rem;font-weight:500;color:var(--muted2);text-decoration:none;letter-spacing:.04em;transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--accent2)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--accent3);box-shadow:0 0 8px var(--accent3);animation:blink 2s infinite}
+
+/* ═══════════════════════════ MODULE 1: DOM PLAYGROUND ═══════════════════════════ */
+.dom-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dom-canvas-area{
+  background:var(--s2);border-radius:var(--r);border:1px solid var(--border);
+  min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;position:relative;overflow:hidden;padding:20px;
+  transition:all .3s;
+}
+.dom-canvas-area .dom-msg{font-size:1.1rem;font-weight:600;text-align:center;transition:all .5s}
+.dom-controls{display:flex;flex-direction:column;gap:10px}
+.input-row{display:flex;flex-direction:column;gap:5px}
+.input-label{font-size:.72rem;font-weight:600;color:var(--muted2);text-transform:uppercase;letter-spacing:.08em}
+.inp{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 13px;font-family:var(--font);font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,111,247,.12)}
+.btn-sm{padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:var(--font)}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-green{background:var(--accent3);color:#000}.btn-green:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-hot{background:var(--hot);color:#fff}.btn-hot:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-warm{background:var(--warm);color:#fff}.btn-warm:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.particle-count{font-family:var(--mono);font-size:.7rem;color:var(--muted);position:absolute;top:10px;right:12px}
+
+/* ═══════════════════════════ MODULE 2: CANVAS VISUALIZER ═══════════════════════════ */
+#vizCanvas{display:block;width:100%;border-radius:var(--r);background:var(--s2)}
+.viz-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.viz-btn{padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted2);font-family:var(--mono);font-size:.68rem;cursor:pointer;transition:all .2s}
+.viz-btn.active,.viz-btn:hover{background:rgba(124,111,247,.15);border-color:var(--accent);color:var(--accent2)}
+.color-pick{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);cursor:pointer;background:transparent;padding:2px}
+
+/* ═══════════════════════════ MODULE 3: ALGORITHM VISUALIZER ═══════════════════════════ */
+.algo-area{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sort-bars{display:flex;align-items:flex-end;gap:3px;height:140px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border);padding:12px}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:height .2s,background .2s;min-width:4px}
+.algo-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.algo-stat{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center}
+.algo-stat-num{font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--accent2)}
+.algo-stat-lbl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+
+/* ═══════════════════════════ MODULE 4: LIVE CODE EDITOR ═══════════════════════════ */
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.code-area{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-family:var(--mono);font-size:.82rem;color:var(--text);resize:none;width:100%;height:260px;outline:none;line-height:1.7;transition:border-color .2s}
+.code-area:focus{border-color:var(--accent)}
+.preview-frame{background:#fff;border-radius:var(--r);overflow:hidden;height:260px;border:1px solid var(--border)}
+.editor-toolbar{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.lang-badge{font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--muted2)}
+
+/* ═══════════════════════════ MODULE 5: DATA STRUCTURES ═══════════════════════════ */
+.ds-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.ds-tab{padding:6px 14px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted2);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.ds-tab.active{background:rgba(124,111,247,.15);border-color:var(--accent);color:var(--accent2)}
+.ds-visual{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:20px;min-height:140px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;position:relative;overflow:hidden}
+.ds-node{min-width:44px;height:44px;border-radius:8px;border:2px solid var(--accent);background:rgba(124,111,247,.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--accent2);transition:all .3s;position:relative}
+.ds-node.head{border-color:var(--accent3);background:rgba(6,214,160,.12);color:var(--accent3)}
+.ds-node.tail{border-color:var(--hot);background:rgba(247,37,133,.12);color:var(--hot)}
+.ds-arrow{color:var(--muted);font-size:1.1rem;line-height:44px}
+.ds-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ds-empty{color:var(--muted);font-family:var(--mono);font-size:.8rem}
+
+/* ═══════════════════════════ MODULE 6: API FETCH ═══════════════════════════ */
+.api-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.api-result{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-family:var(--mono);font-size:.78rem;color:var(--accent3);line-height:1.7;min-height:160px;overflow-y:auto;max-height:220px;white-space:pre-wrap;word-break:break-all}
+.api-endpoints{display:flex;flex-direction:column;gap:8px}
+.api-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.api-card:hover{border-color:var(--accent);background:rgba(124,111,247,.07)}
+.api-card-name{font-weight:600;font-size:.85rem}
+.api-card-url{font-family:var(--mono);font-size:.65rem;color:var(--muted);margin-top:2px}
+.api-method{font-family:var(--mono);font-size:.65rem;padding:3px 8px;border-radius:99px;background:rgba(6,214,160,.15);color:var(--accent3);letter-spacing:.08em;flex-shrink:0}
+.api-status{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.75rem;font-family:var(--mono)}
+.status-dot{width:8px;height:8px;border-radius:50%}
+.status-ok{background:var(--accent3);box-shadow:0 0 6px var(--accent3)}
+.status-err{background:var(--hot);box-shadow:0 0 6px var(--hot)}
+.status-loading{background:var(--warm);box-shadow:0 0 6px var(--warm);animation:blink 1s infinite}
+
+/* ═══════════════════════════ MODULE 7: CSS ANIMATIONS STUDIO ═══════════════════════════ */
+.anim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.anim-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:border-color .2s}
+.anim-card:hover{border-color:var(--accent)}
+.anim-demo{width:52px;height:52px;margin:0 auto 12px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent3))}
+.anim-name{font-size:.78rem;font-weight:600;margin-bottom:3px}
+.anim-desc{font-size:.68rem;color:var(--muted)}
+/* Individual animations */
+.anim-card:nth-child(1) .anim-demo{animation:spin 2s linear infinite}
+.anim-card:nth-child(2) .anim-demo{animation:pulse-scale 1.5s ease-in-out infinite}
+.anim-card:nth-child(3) .anim-demo{animation:shake 0.8s ease-in-out infinite}
+.anim-card:nth-child(4) .anim-demo{animation:morph 3s ease-in-out infinite}
+.anim-card:nth-child(5) .anim-demo{animation:rainbow 3s linear infinite}
+.anim-card:nth-child(6) .anim-demo{animation:bounce3d 1.2s ease-in-out infinite}
+.anim-card:nth-child(7) .anim-demo{animation:glitch 2s steps(1) infinite}
+.anim-card:nth-child(8) .anim-demo{animation:flip3d 2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse-scale{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes morph{0%,100%{border-radius:10px}33%{border-radius:50%}66%{border-radius:10px 50%}}
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes bounce3d{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-16px) rotateX(20deg)}}
+@keyframes glitch{0%,100%{transform:translate(0);filter:none}20%{transform:translate(-3px,1px);filter:hue-rotate(90deg)}40%{transform:translate(3px,-1px);filter:hue-rotate(180deg)}60%{transform:translate(-2px,2px)}}
+@keyframes flip3d{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}
+
+/* ═══════════════════════════ MODULE 8: LOCAL STORAGE NOTES ═══════════════════════════ */
+.notes-grid{display:grid;grid-template-columns:1fr 2fr;gap:16px}
+.notes-list{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto}
+.note-item{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;transition:all .2s;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.note-item.active,.note-item:hover{border-color:var(--accent);background:rgba(124,111,247,.07)}
+.note-item-title{font-size:.82rem;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.note-item-preview{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.note-item-date{font-family:var(--mono);font-size:.6rem;color:var(--muted);flex-shrink:0}
+.note-editor{display:flex;flex-direction:column;gap:8px}
+.note-title-inp{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:9px 13px;font-family:var(--font);font-size:.95rem;font-weight:600;color:var(--text);outline:none;width:100%;transition:border-color .2s}
+.note-title-inp:focus{border-color:var(--accent)}
+.note-body-inp{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px 13px;font-family:var(--font);font-size:.88rem;color:var(--text);outline:none;width:100%;resize:none;height:180px;line-height:1.7;transition:border-color .2s}
+.note-body-inp:focus{border-color:var(--accent)}
+.notes-toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note-count{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+
+/* ═══════════════════════════ SKILLS GRID ═══════════════════════════ */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.skill-row{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.skill-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.skill-name{font-size:.83rem;font-weight:600}
+.skill-pct{font-family:var(--mono);font-size:.72rem;color:var(--accent2)}
+.skill-track{height:4px;background:var(--s3);border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent3));transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+.skill-row.vis .skill-fill{transform:scaleX(1)}
+
+/* ═══════════════════════════ TERMINAL ═══════════════════════════ */
+.terminal{background:#000;border-radius:var(--r);border:1px solid var(--border);overflow:hidden;font-family:var(--mono)}
+.terminal-bar{background:#1a1a1a;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #333}
+.t-dot{width:12px;height:12px;border-radius:50%}
+.t-dot:nth-child(1){background:#ff5f57}.t-dot:nth-child(2){background:#febc2e}.t-dot:nth-child(3){background:#28c840}
+.terminal-title{font-size:.72rem;color:#888;margin-left:8px}
+.terminal-body{padding:16px;min-height:160px;max-height:260px;overflow-y:auto;font-size:.8rem;line-height:1.9}
+.t-line{display:flex;gap:8px}
+.t-prompt{color:#28c840;flex-shrink:0}
+.t-cmd{color:#fff}
+.t-out{color:#a0a0a0;padding-left:16px}
+.t-err{color:#ff5f57;padding-left:16px}
+.t-inp-row{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid #222}
+.t-inp-prompt{color:#28c840;font-family:var(--mono);font-size:.8rem}
+.t-inp{background:transparent;border:none;outline:none;font-family:var(--mono);font-size:.8rem;color:#fff;flex:1}
+
+/* ═══════════════════════════ SCROLL REVEAL ═══════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════ FOOTER ═══════════════════════════ */
+footer{padding:28px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.78rem;color:var(--muted2);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent2)}
+
+/* ═══════════════════════════ MISC UTILS ═══════════════════════════ */
+.divider{height:1px;background:var(--border);margin:8px 0}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.7rem;font-weight:600;letter-spacing:.06em;border:1px solid}
+.tag-accent{border-color:rgba(124,111,247,.4);color:var(--accent2);background:rgba(124,111,247,.08)}
+.tag-green{border-color:rgba(6,214,160,.4);color:var(--accent3);background:rgba(6,214,160,.08)}
+.tag-hot{border-color:rgba(247,37,133,.4);color:var(--hot);background:rgba(247,37,133,.08)}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--s2);border:1px solid rgba(124,111,247,.3);border-radius:var(--r);padding:12px 18px;font-size:.85rem;font-weight:500;box-shadow:0 8px 40px rgba(0,0,0,.5);transform:translateY(80px);opacity:0;transition:all .4s var(--ease);z-index:9000;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{font-size:1rem}
+
+/* Color-themed module headers */
+.mod-color-1{--mc:var(--accent)}
+.mod-color-2{--mc:var(--accent3)}
+.mod-color-3{--mc:var(--warm)}
+.mod-color-4{--mc:var(--hot)}
+.mod-color-5{--mc:var(--cool)}
+.mod-color-6{--mc:#f59e0b}
+.sec-eyebrow{color:var(--mc,var(--accent3))}
+
+@media(max-width:768px){
+  .dom-grid,.editor-grid,.algo-area,.api-grid,.notes-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-stats{gap:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="toast-icon">✓</span><span id="toast-msg">Done!</span></div>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a class="nav-logo" href="#hero">JC<span>.</span>dev</a>
+  <ul class="nav-links">
+    <li><a href="#dom">DOM</a></li>
+    <li><a href="#canvas">Canvas</a></li>
+    <li><a href="#algo">Algorithms</a></li>
+    <li><a href="#editor">Editor</a></li>
+    <li><a href="#ds">Data Structures</a></li>
+    <li><a href="#api">APIs</a></li>
+    <li><a href="#notes">Storage</a></li>
+  </ul>
+  <div class="nav-dot"></div>
+</nav>
+
+<div class="app">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <div style="padding-top:80px;position:relative;z-index:1">
+    <div class="hero-tag">Interactive Developer Showcase</div>
+    <h1 class="hero-title">
+      Jorge<br>
+      <span class="line2">Contreras</span><br>
+      <span class="accent">Builds Things.</span>
+    </h1>
+    <p class="hero-sub">
+      This page is the code. Eight live modules demonstrating DOM manipulation, Canvas rendering, algorithm visualization, a live HTML/CSS editor, data structures, real API calls, CSS animation studio, and persistent storage — all in one vanilla file.
+    </p>
+    <div class="hero-ctas">
+      <a href="#dom" class="btn btn-primary">Explore Modules ↓</a>
+      <a href="https://jorgexcontreras1205.github.io/my-portfolio2.0/" class="btn btn-outline" target="_blank">View Portfolio →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Live Modules</div></div>
+      <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Frameworks Used</div></div>
+      <div class="stat-item"><div class="stat-num">1</div><div class="stat-label">HTML File</div></div>
+      <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Possibilities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 1: DOM MANIPULATION ═══ -->
+<section class="section reveal mod-color-1" id="dom">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 01</div>
+    <h2 class="sec-title">DOM Manipulation</h2>
+    <p class="sec-sub">Dynamic element creation, style injection, event handling, and particle effects — all live.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">DOM Playground</div>
+      <div style="display:flex;gap:6px">
+        <span class="tag tag-accent">Vanilla JS</span>
+        <span class="tag tag-green">Live</span>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="dom-grid">
+        <div class="dom-canvas-area" id="domDisplay">
+          <div class="particle-count" id="particleCount">0 elements</div>
+          <div class="dom-msg" id="domMsg">👋 Interact with the controls →</div>
+          <div id="domParticles" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>
+        </div>
+        <div class="dom-controls">
+          <div class="input-row">
+            <div class="input-label">Your Name</div>
+            <input type="text" class="inp" id="nameInput" placeholder="Type your name..."/>
+          </div>
+          <div class="input-row">
+            <div class="input-label">Custom Message</div>
+            <input type="text" class="inp" id="msgInput" placeholder="Type a message..."/>
+          </div>
+          <div class="input-row">
+            <div class="input-label">Background Color</div>
+            <input type="color" class="inp" id="bgColor" value="#141425" style="height:38px;padding:4px 8px;cursor:pointer"/>
+          </div>
+          <div class="input-row">
+            <div class="input-label">Font Size</div>
+            <input type="range" id="fontSize" min="12" max="40" value="18" style="width:100%;accent-color:var(--accent)"/>
+          </div>
+          <div class="btn-row">
+            <button class="btn-sm btn-accent" onclick="greetUser()">Greet Me</button>
+            <button class="btn-sm btn-green" onclick="spawnParticles()">Particles ✨</button>
+            <button class="btn-sm btn-hot" onclick="clearDOM()">Clear</button>
+            <button class="btn-sm btn-warm" onclick="toggleDark()">Theme</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-sm btn-accent" onclick="typewriter()">Typewriter</button>
+            <button class="btn-sm btn-green" onclick="shakeDisplay()">Shake</button>
+            <button class="btn-sm btn-warm" onclick="rainbowText()">Rainbow</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 2: CANVAS VISUALIZER ═══ -->
+<section class="section reveal mod-color-2" id="canvas">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 02</div>
+    <h2 class="sec-title">Canvas Visualizer</h2>
+    <p class="sec-sub">HTML5 Canvas 2D rendering: animated particle systems, Lissajous curves, fractal trees, and matrix rain.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">Canvas 2D Engine</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-accent">Canvas API</span><span class="tag tag-green">60fps</span></div>
+    </div>
+    <div class="panel-body">
+      <canvas id="vizCanvas" height="300"></canvas>
+      <div class="viz-controls">
+        <button class="viz-btn active" data-viz="particles" onclick="setViz('particles',this)">Particles</button>
+        <button class="viz-btn" data-viz="lissajous" onclick="setViz('lissajous',this)">Lissajous</button>
+        <button class="viz-btn" data-viz="matrix" onclick="setViz('matrix',this)">Matrix Rain</button>
+        <button class="viz-btn" data-viz="waves" onclick="setViz('waves',this)">Sound Waves</button>
+        <button class="viz-btn" data-viz="galaxy" onclick="setViz('galaxy',this)">Galaxy</button>
+        <input type="color" class="color-pick" id="vizColor" value="#7c6ff7" title="Accent color"/>
+        <span style="font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-left:4px">FPS: <span id="fpsCounter">60</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 3: ALGORITHM VISUALIZER ═══ -->
+<section class="section reveal mod-color-3" id="algo">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 03</div>
+    <h2 class="sec-title">Algorithm Visualizer</h2>
+    <p class="sec-sub">Watch sorting algorithms run in real time. Swap counts, comparisons, and elapsed time tracked live.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">Sorting Algorithms</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-hot">CS</span><span class="tag tag-accent">Animated</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="algo-area">
+        <div>
+          <div class="sort-bars" id="sortBars"></div>
+          <div class="algo-stats">
+            <div class="algo-stat"><div class="algo-stat-num" id="swapCount">0</div><div class="algo-stat-lbl">Swaps</div></div>
+            <div class="algo-stat"><div class="algo-stat-num" id="compCount">0</div><div class="algo-stat-lbl">Comparisons</div></div>
+            <div class="algo-stat"><div class="algo-stat-num" id="algoTime">0ms</div><div class="algo-stat-lbl">Time</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="margin-bottom:12px">
+            <div class="input-label" style="margin-bottom:6px">Algorithm</div>
+            <select class="inp" id="algoSelect">
+              <option value="bubble">Bubble Sort — O(n²)</option>
+              <option value="selection">Selection Sort — O(n²)</option>
+              <option value="insertion">Insertion Sort — O(n²)</option>
+              <option value="merge">Merge Sort — O(n log n)</option>
+              <option value="quick">Quick Sort — O(n log n)</option>
+            </select>
+          </div>
+          <div class="input-row" style="margin-bottom:12px">
+            <div class="input-label">Array Size: <span id="sizeLabel">30</span></div>
+            <input type="range" id="arraySize" min="10" max="60" value="30" style="width:100%;accent-color:var(--warm)" oninput="document.getElementById('sizeLabel').textContent=this.value;generateArray()"/>
+          </div>
+          <div class="input-row" style="margin-bottom:12px">
+            <div class="input-label">Speed: <span id="speedLabel">50ms</span></div>
+            <input type="range" id="sortSpeed" min="5" max="200" value="50" style="width:100%;accent-color:var(--warm)" oninput="document.getElementById('speedLabel').textContent=this.value+'ms'"/>
+          </div>
+          <div class="btn-row">
+            <button class="btn-sm btn-accent" onclick="generateArray()">New Array</button>
+            <button class="btn-sm btn-green" onclick="startSort()">▶ Sort</button>
+            <button class="btn-sm btn-hot" onclick="stopSort()">■ Stop</button>
+          </div>
+          <div id="algoDesc" style="margin-top:14px;font-size:.78rem;color:var(--muted2);line-height:1.6;background:var(--s2);border-radius:8px;padding:12px;border:1px solid var(--border)">
+            Select an algorithm and click Sort to visualize.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 4: LIVE CODE EDITOR ═══ -->
+<section class="section reveal mod-color-4" id="editor">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 04</div>
+    <h2 class="sec-title">Live HTML/CSS Editor</h2>
+    <p class="sec-sub">Write HTML and CSS, see the result rendered instantly in an iframe preview.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">Live Preview Editor</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-hot">HTML</span><span class="tag tag-accent">CSS</span><span class="tag tag-green">Live</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="editor-toolbar">
+        <span class="lang-badge">HTML + CSS</span>
+        <button class="btn-sm btn-accent" onclick="runEditor()" style="margin-left:auto">▶ Run</button>
+        <button class="btn-sm btn-warm" onclick="loadTemplate('card')">Card Template</button>
+        <button class="btn-sm btn-green" onclick="loadTemplate('animation')">Animation</button>
+        <button class="btn-sm btn-hot" onclick="loadTemplate('grid')">Grid</button>
+      </div>
+      <div class="editor-grid">
+        <textarea class="code-area" id="codeEditor" spellcheck="false" oninput="runEditor()"></textarea>
+        <iframe class="preview-frame" id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 5: DATA STRUCTURES ═══ -->
+<section class="section reveal mod-color-5" id="ds">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 05</div>
+    <h2 class="sec-title">Data Structures</h2>
+    <p class="sec-sub">Interactive stack, queue, linked list, and binary search tree — push, pop, enqueue, dequeue, and visualize.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">Interactive Data Structures</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-accent">CS Fundamentals</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="ds-tabs">
+        <button class="ds-tab active" onclick="setDS('stack',this)">Stack</button>
+        <button class="ds-tab" onclick="setDS('queue',this)">Queue</button>
+        <button class="ds-tab" onclick="setDS('linked',this)">Linked List</button>
+        <button class="ds-tab" onclick="setDS('bst',this)">BST</button>
+      </div>
+      <div class="ds-visual" id="dsVisual"><span class="ds-empty">Empty — add some values!</span></div>
+      <div class="ds-controls">
+        <input type="number" class="inp" id="dsInput" placeholder="Value" style="width:100px"/>
+        <button class="btn-sm btn-accent" onclick="dsPush()">Push / Enqueue</button>
+        <button class="btn-sm btn-hot" onclick="dsPop()">Pop / Dequeue</button>
+        <button class="btn-sm btn-warm" onclick="dsClear()">Clear</button>
+        <button class="btn-sm btn-green" onclick="dsSearch()">Search</button>
+        <span id="dsInfo" style="font-family:var(--mono);font-size:.75rem;color:var(--muted2);margin-left:auto"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 6: API EXPLORER ═══ -->
+<section class="section reveal mod-color-6" id="api">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 06</div>
+    <h2 class="sec-title">API Explorer</h2>
+    <p class="sec-sub">Live fetch calls to public REST APIs. See real JSON responses, status codes, and response times.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">REST API Fetch</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-green">fetch()</span><span class="tag tag-accent">async/await</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="api-grid">
+        <div class="api-endpoints">
+          <div class="api-card" onclick="fetchAPI('joke')">
+            <div><div class="api-card-name">Random Joke</div><div class="api-card-url">icanhazdadjoke.com/api</div></div>
+            <span class="api-method">GET</span>
+          </div>
+          <div class="api-card" onclick="fetchAPI('fact')">
+            <div><div class="api-card-name">Random Fact</div><div class="api-card-url">uselessfacts.jsph.pl</div></div>
+            <span class="api-method">GET</span>
+          </div>
+          <div class="api-card" onclick="fetchAPI('dog')">
+            <div><div class="api-card-name">Random Dog Image</div><div class="api-card-url">dog.ceo/api/breeds/image</div></div>
+            <span class="api-method">GET</span>
+          </div>
+          <div class="api-card" onclick="fetchAPI('ip')">
+            <div><div class="api-card-name">My IP Info</div><div class="api-card-url">ipapi.co/json</div></div>
+            <span class="api-method">GET</span>
+          </div>
+          <div class="api-card" onclick="fetchAPI('uuid')">
+            <div><div class="api-card-name">Generate UUID</div><div class="api-card-url">httpbin.org/uuid</div></div>
+            <span class="api-method">GET</span>
+          </div>
+        </div>
+        <div>
+          <div class="api-result" id="apiResult">// Click an endpoint to fetch live data
+// Responses appear here as JSON</div>
+          <div class="api-status" id="apiStatus" style="display:none">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText"></span>
+          </div>
+          <div style="margin-top:12px;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px" id="apiExtra"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 7: CSS ANIMATION STUDIO ═══ -->
+<section class="section reveal mod-color-1" id="animations">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 07</div>
+    <h2 class="sec-title">CSS Animation Studio</h2>
+    <p class="sec-sub">8 handcrafted CSS keyframe animations — click any card to copy the CSS.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">Keyframe Animations</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-accent">@keyframes</span><span class="tag tag-green">CSS Only</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="anim-grid">
+        <div class="anim-card" onclick="copyAnim('spin')"><div class="anim-demo"></div><div class="anim-name">Spin</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('pulse-scale')"><div class="anim-demo"></div><div class="anim-name">Pulse Scale</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('shake')"><div class="anim-demo"></div><div class="anim-name">Shake</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('morph')"><div class="anim-demo"></div><div class="anim-name">Morph</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('rainbow')"><div class="anim-demo"></div><div class="anim-name">Rainbow</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('bounce3d')"><div class="anim-demo"></div><div class="anim-name">Bounce 3D</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('glitch')"><div class="anim-demo"></div><div class="anim-name">Glitch</div><div class="anim-desc">Click to copy CSS</div></div>
+        <div class="anim-card" onclick="copyAnim('flip3d')"><div class="anim-demo"></div><div class="anim-name">Flip 3D</div><div class="anim-desc">Click to copy CSS</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULE 8: LOCAL STORAGE NOTES ═══ -->
+<section class="section reveal mod-color-2" id="notes">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Module 08</div>
+    <h2 class="sec-title">Persistent Notes</h2>
+    <p class="sec-sub">Full CRUD note app backed by localStorage — your notes survive page reloads.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-label">localStorage CRUD App</div>
+      <div style="display:flex;gap:6px"><span class="tag tag-green">localStorage</span><span class="tag tag-accent">CRUD</span></div>
+    </div>
+    <div class="panel-body">
+      <div class="notes-toolbar" style="margin-bottom:12px">
+        <button class="btn-sm btn-accent" onclick="newNote()">+ New Note</button>
+        <button class="btn-sm btn-hot" onclick="deleteNote()">Delete</button>
+        <button class="btn-sm btn-green" onclick="saveNote()">Save</button>
+        <span class="note-count" id="noteCount">0 notes</span>
+      </div>
+      <div class="notes-grid">
+        <div class="notes-list" id="notesList"></div>
+        <div class="note-editor">
+          <input type="text" class="note-title-inp" id="noteTitleInp" placeholder="Note title..." oninput="autoSave()"/>
+          <textarea class="note-body-inp" id="noteBodyInp" placeholder="Write your note here..." oninput="autoSave()"></textarea>
+          <div style="font-family:var(--mono);font-size:.68rem;color:var(--muted)" id="saveStatus">No note selected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TERMINAL ═══ -->
+<section class="section reveal mod-color-5">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Bonus</div>
+    <h2 class="sec-title">Terminal Emulator</h2>
+    <p class="sec-sub">A simulated bash-like terminal. Try: <code style="font-family:var(--mono);color:var(--accent3)">help</code>, <code style="font-family:var(--mono);color:var(--accent3)">about</code>, <code style="font-family:var(--mono);color:var(--accent3)">skills</code>, <code style="font-family:var(--mono);color:var(--accent3)">date</code>, <code style="font-family:var(--mono);color:var(--accent3)">calc 2+2</code></p>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div class="panel-label">Terminal v1.0</div><span class="tag tag-green">Interactive</span></div>
+    <div class="panel-body" style="padding:0">
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div>
+          <span class="terminal-title">jorge@dev:~</span>
+        </div>
+        <div class="terminal-body" id="termBody">
+          <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">welcome</span></div>
+          <div class="t-out">Welcome to Jorge's interactive terminal. Type 'help' for commands.</div>
+        </div>
+        <div class="t-inp-row">
+          <span class="t-inp-prompt">$</span>
+          <input class="t-inp" id="termInput" placeholder="type a command..." autocomplete="off" onkeydown="handleTerminal(event)"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section class="section reveal mod-color-3">
+  <div class="sec-header">
+    <div class="sec-eyebrow">Profile</div>
+    <h2 class="sec-title">Skills Overview</h2>
+  </div>
+  <div class="skills-wrap" id="skillsWrap"></div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2026 Jorge Contreras · Built with 0 frameworks · 1 file</div>
+  <div class="footer-links">
+    <a href="https://jorgexcontreras1205.github.io/my-portfolio2.0/" target="_blank">Portfolio</a>
+    <a href="mailto:jorgexcontreras1205@gmail.com">Email</a>
+  </div>
+</footer>
+
+</div><!-- /app -->
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════════════ */
+const cur = document.getElementById('cursor');
+const curRing = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.15; ry+=(my-ry)*.15;
+  curRing.style.left=rx+'px'; curRing.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button,a,input,textarea,select,.api-card,.anim-card,.ds-tab,.note-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cur.style.width='20px'; cur.style.height='20px';
+    curRing.style.width='50px'; curRing.style.height='50px';
+    curRing.style.borderColor='rgba(124,111,247,.8)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cur.style.width='12px'; cur.style.height='12px';
+    curRing.style.width='36px'; curRing.style.height='36px';
+    curRing.style.borderColor='rgba(124,111,247,.5)';
+  });
+});
+
+/* ═══════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════ */
+function toast(msg,icon='✓'){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.querySelector('.toast-icon').textContent=icon;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════ */
+const revObserver = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      e.target.style.transitionDelay = Math.min(i*40,200)+'ms';
+      e.target.classList.add('vis');
+      // trigger skill bars
+      e.target.querySelectorAll('.skill-row').forEach(s=>s.classList.add('vis'));
+      revObserver.unobserve(e.target);
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>revObserver.observe(el));
+
+/* ═══════════════════════════════════════════════════
+   MODULE 1: DOM MANIPULATION
+═══════════════════════════════════════════════════ */
+let darkMode=false;
+const domDisplay=document.getElementById('domDisplay');
+const domMsg=document.getElementById('domMsg');
+
+function greetUser(){
+  const name=document.getElementById('nameInput').value.trim()||'World';
+  const msg=document.getElementById('msgInput').value.trim();
+  domMsg.textContent = msg ? `${msg} — ${name}!` : `Hello, ${name}! 👋`;
+  domMsg.style.fontSize=document.getElementById('fontSize').value+'px';
+  domMsg.style.background='linear-gradient(135deg,#7c6ff7,#06d6a0)';
+  domMsg.style.webkitBackgroundClip='text';
+  domMsg.style.webkitTextFillColor='transparent';
+  toast(`Greeted ${name}!`,'👋');
+}
+
+function spawnParticles(){
+  const container=document.getElementById('domParticles');
+  const colors=['#7c6ff7','#06d6a0','#f72585','#fb8500','#48cae4'];
+  const shapes=['●','★','◆','▲','♦'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');
+    p.style.cssText=`
+      position:absolute;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      font-size:${8+Math.random()*14}px;
+      color:${colors[Math.floor(Math.random()*colors.length)]};
+      opacity:1;
+      pointer-events:none;
+      animation:particleFly ${1.5+Math.random()*2}s ease-out forwards;
+      user-select:none;
+    `;
+    p.textContent=shapes[Math.floor(Math.random()*shapes.length)];
+    container.appendChild(p);
+    setTimeout(()=>p.remove(),3500);
+  }
+  const style=document.getElementById('particleStyle')||Object.assign(document.createElement('style'),{id:'particleStyle'});
+  style.textContent=`@keyframes particleFly{to{transform:translateY(-${60+Math.random()*80}px) rotate(${360+Math.random()*360}deg);opacity:0}}`;
+  document.head.appendChild(style);
+  const countEl=document.getElementById('particleCount');
+  let count=parseInt(countEl.textContent)||0;
+  count+=20;
+  countEl.textContent=count+' elements';
+  setTimeout(()=>{ count-=20; countEl.textContent=count+' elements'; },3500);
+}
+
+function clearDOM(){
+  domMsg.textContent='Cleared! 🧹';
+  domMsg.style.background='none';
+  domMsg.style.webkitTextFillColor='var(--text)';
+  domMsg.style.fontSize='1.1rem';
+  domDisplay.style.backgroundColor='';
+  document.getElementById('domParticles').innerHTML='';
+  document.getElementById('particleCount').textContent='0 elements';
+}
+
+function toggleDark(){
+  darkMode=!darkMode;
+  domDisplay.style.backgroundColor=darkMode?'#fff':'';
+  domMsg.style.webkitTextFillColor=darkMode?'#111':'';
+  domMsg.style.background=darkMode?'none':'';
+  domMsg.style.color=darkMode?'#111':'';
+  toast(darkMode?'Light mode on!':'Dark mode on!','🎨');
+}
+
+function typewriter(){
+  const msgs=['I love JavaScript.','Vanilla JS is powerful.','DOM manipulation is fun!','No frameworks needed.'];
+  const text=msgs[Math.floor(Math.random()*msgs.length)];
+  domMsg.style.background='none';
+  domMsg.style.webkitTextFillColor='var(--accent2)';
+  domMsg.textContent='';
+  let i=0;
+  const iv=setInterval(()=>{
+    domMsg.textContent+=text[i++];
+    if(i>=text.length)clearInterval(iv);
+  },60);
+}
+
+function shakeDisplay(){
+  domDisplay.style.animation='none';
+  domDisplay.offsetHeight;
+  const s=document.getElementById('shakeStyle')||Object.assign(document.createElement('style'),{id:'shakeStyle'});
+  s.textContent=`@keyframes domShake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,2px)}80%{transform:translate(6px,-2px)}}`;
+  document.head.appendChild(s);
+  domDisplay.style.animation='domShake .5s ease';
+  setTimeout(()=>domDisplay.style.animation='',500);
+}
+
+function rainbowText(){
+  const colors=['#f72585','#7b2ff7','#06d6a0','#fb8500','#48cae4'];
+  let i=0;
+  const iv=setInterval(()=>{
+    domMsg.style.background='none';
+    domMsg.style.webkitTextFillColor=colors[i%colors.length];
+    domMsg.style.fontSize='1.4rem';
+    i++;
+  },150);
+  setTimeout(()=>clearInterval(iv),3000);
+}
+
+document.getElementById('bgColor').addEventListener('input',e=>{
+  domDisplay.style.backgroundColor=e.target.value;
+});
+document.getElementById('fontSize').addEventListener('input',e=>{
+  domMsg.style.fontSize=e.target.value+'px';
+});
+
+/* ═══════════════════════════════════════════════════
+   MODULE 2: CANVAS VISUALIZER
+═══════════════════════════════════════════════════ */
+const vizCanvas=document.getElementById('vizCanvas');
+const vctx=vizCanvas.getContext('2d');
+let vizMode='particles', vizRAF=null, frameCount=0, lastFPS=performance.now();
+let vizParticles=[];
+let matrixCols=[], matrixDrops=[];
+let galaxyStars=[];
+
+function resizeCanvas(){
+  vizCanvas.width=vizCanvas.offsetWidth;
+  vizCanvas.height=300;
+}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+
+function initParticles(){
+  vizParticles=[];
+  for(let i=0;i<120;i++){
+    vizParticles.push({
+      x:Math.random()*vizCanvas.width, y:Math.random()*vizCanvas.height,
+      vx:(Math.random()-.5)*2, vy:(Math.random()-.5)*2,
+      r:1.5+Math.random()*3, life:Math.random()
+    });
+  }
+}
+
+function initMatrix(){
+  const cols=Math.floor(vizCanvas.width/14);
+  matrixCols=cols;
+  matrixDrops=Array(cols).fill(1);
+}
+
+function initGalaxy(){
+  galaxyStars=[];
+  for(let i=0;i<200;i++){
+    const angle=Math.random()*Math.PI*2;
+    const radius=20+Math.pow(Math.random(),0.5)*Math.min(vizCanvas.width,vizCanvas.height)*.45;
+    galaxyStars.push({ angle, radius, speed:(0.0005+Math.random()*.001)*(Math.random()<.5?1:-1), size:Math.random()*2+.5, bright:Math.random() });
+  }
+}
+
+function hexToRgb(hex){
+  const r=parseInt(hex.slice(1,3),16);
+  const g=parseInt(hex.slice(3,5),16);
+  const b=parseInt(hex.slice(5,7),16);
+  return {r,g,b};
+}
+
+function drawParticles(){
+  const col=document.getElementById('vizColor').value;
+  const {r,g,b}=hexToRgb(col);
+  vctx.fillStyle='rgba(20,20,37,.18)';
+  vctx.fillRect(0,0,vizCanvas.width,vizCanvas.height);
+  vizParticles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>vizCanvas.width) p.vx*=-1;
+    if(p.y<0||p.y>vizCanvas.height) p.vy*=-1;
+    vctx.beginPath();
+    vctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    vctx.fillStyle=`rgba(${r},${g},${b},0.8)`;
+    vctx.fill();
+    // Connect nearby particles
+    for(let j=i+1;j<vizParticles.length;j++){
+      const dx=p.x-vizParticles[j].x, dy=p.y-vizParticles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<80){
+        vctx.beginPath();
+        vctx.moveTo(p.x,p.y);
+        vctx.lineTo(vizParticles[j].x,vizParticles[j].y);
+        vctx.strokeStyle=`rgba(${r},${g},${b},${(1-dist/80)*.3})`;
+        vctx.lineWidth=.8;
+        vctx.stroke();
+      }
+    }
+  });
+}
+
+function drawLissajous(){
+  vctx.fillStyle='rgba(9,9,15,.08)';
+  vctx.fillRect(0,0,vizCanvas.width,vizCanvas.height);
+  const t=performance.now()/1000;
+  const cx=vizCanvas.width/2, cy=vizCanvas.height/2;
+  const a=3, b=2, delta=t*.5;
+  const amp=Math.min(cx,cy)*.8;
+  const col=document.getElementById('vizColor').value;
+  const {r,g,b2}=hexToRgb(col);
+  vctx.beginPath();
+  for(let i=0;i<=2000;i++){
+    const θ=(i/2000)*Math.PI*2;
+    const x=cx+amp*Math.sin(a*θ+delta);
+    const y=cy+amp*Math.sin(b*θ);
+    i===0?vctx.moveTo(x,y):vctx.lineTo(x,y);
+  }
+  vctx.strokeStyle=col;
+  vctx.lineWidth=1.5;
+  vctx.stroke();
+}
+
+function drawMatrix(){
+  vctx.fillStyle='rgba(0,0,0,.05)';
+  vctx.fillRect(0,0,vizCanvas.width,vizCanvas.height);
+  vctx.fillStyle='#06d6a0';
+  vctx.font='13px "Fira Code"';
+  for(let i=0;i<matrixCols;i++){
+    const char=String.fromCharCode(0x30A0+Math.random()*96);
+    const x=i*14, y=matrixDrops[i]*14;
+    vctx.fillText(char,x,y);
+    if(y>vizCanvas.height&&Math.random()>.975) matrixDrops[i]=0;
+    matrixDrops[i]++;
+  }
+}
+
+function drawWaves(){
+  vctx.fillStyle='rgba(9,9,15,.15)';
+  vctx.fillRect(0,0,vizCanvas.width,vizCanvas.height);
+  const t=performance.now()/600;
+  const col=document.getElementById('vizColor').value;
+  [3,2,1.5,1].forEach((freq,wi)=>{
+    const {r,g,b}=hexToRgb(col);
+    vctx.beginPath();
+    for(let x=0;x<=vizCanvas.width;x+=2){
+      const y=vizCanvas.height/2+Math.sin(x*.02*freq+t+wi)*(40-wi*8)+Math.sin(x*.04+t*1.3+wi)*(20-wi*4);
+      x===0?vctx.moveTo(x,y):vctx.lineTo(x,y);
+    }
+    vctx.strokeStyle=`rgba(${r},${g},${b},${.7-wi*.12})`;
+    vctx.lineWidth=2-wi*.3;
+    vctx.stroke();
+  });
+}
+
+function drawGalaxy(){
+  vctx.fillStyle='rgba(9,9,15,.06)';
+  vctx.fillRect(0,0,vizCanvas.width,vizCanvas.height);
+  const cx=vizCanvas.width/2, cy=vizCanvas.height/2;
+  const t=performance.now()*.001;
+  galaxyStars.forEach(s=>{
+    s.angle+=s.speed;
+    const spiralOffset=s.radius*.003;
+    const x=cx+s.radius*Math.cos(s.angle+spiralOffset*t);
+    const y=cy+s.radius*Math.sin(s.angle+spiralOffset*t)*.5;
+    const bright=.3+.7*s.bright;
+    vctx.beginPath();
+    vctx.arc(x,y,s.size,0,Math.PI*2);
+    vctx.fillStyle=`rgba(200,180,255,${bright})`;
+    vctx.fill();
+  });
+}
+
+function vizLoop(){
+  frameCount++;
+  const now=performance.now();
+  if(now-lastFPS>=1000){
+    document.getElementById('fpsCounter').textContent=frameCount;
+    frameCount=0; lastFPS=now;
+  }
+  if(vizMode==='particles') drawParticles();
+  else if(vizMode==='lissajous') drawLissajous();
+  else if(vizMode==='matrix') drawMatrix();
+  else if(vizMode==='waves') drawWaves();
+  else if(vizMode==='galaxy') drawGalaxy();
+  vizRAF=requestAnimationFrame(vizLoop);
+}
+
+function setViz(mode,btn){
+  vizMode=mode;
+  document.querySelectorAll('.viz-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  vctx.clearRect(0,0,vizCanvas.width,vizCanvas.height);
+  if(mode==='particles') initParticles();
+  if(mode==='matrix') initMatrix();
+  if(mode==='galaxy') initGalaxy();
+}
+
+initParticles();
+vizLoop();
+
+/* ═══════════════════════════════════════════════════
+   MODULE 3: SORTING ALGORITHMS
+═══════════════════════════════════════════════════ */
+let sortArray=[], sortRunning=false, sortStop=false;
+let swaps=0, comps=0, sortStartTime=0;
+
+const ALGO_DESCS={
+  bubble:'Bubble Sort repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. Time: O(n²) · Space: O(1)',
+  selection:'Selection Sort divides the array into sorted/unsorted regions, repeatedly finds the minimum of the unsorted region. Time: O(n²) · Space: O(1)',
+  insertion:'Insertion Sort builds a sorted array one item at a time by inserting each element into its correct position. Time: O(n²) · Space: O(1)',
+  merge:'Merge Sort divides the array in half, recursively sorts each half, then merges. Guaranteed O(n log n) performance.',
+  quick:'Quick Sort picks a pivot, partitions the array, and recursively sorts partitions. Average O(n log n) · Worst O(n²)'
+};
+
+function generateArray(){
+  const n=parseInt(document.getElementById('arraySize').value)||30;
+  sortArray=Array.from({length:n},()=>Math.floor(10+Math.random()*90));
+  swaps=0; comps=0;
+  updateSortStats();
+  renderBars(sortArray,[],[]);
+}
+
+function renderBars(arr,highlights=[],sorted=[]){
+  const container=document.getElementById('sortBars');
+  container.innerHTML='';
+  const maxVal=Math.max(...arr);
+  arr.forEach((v,i)=>{
+    const bar=document.createElement('div');
+    bar.className='bar';
+    bar.style.height=(v/maxVal*100)+'%';
+    if(highlights.includes(i)) bar.style.background='#f72585';
+    else if(sorted.includes(i)) bar.style.background='#06d6a0';
+    else bar.style.background='linear-gradient(to top,#7c6ff7,#a78bfa)';
+    container.appendChild(bar);
+  });
+}
+
+function updateSortStats(){
+  document.getElementById('swapCount').textContent=swaps;
+  document.getElementById('compCount').textContent=comps;
+  document.getElementById('algoTime').textContent=sortStartTime?Math.round(performance.now()-sortStartTime)+'ms':'0ms';
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+async function startSort(){
+  if(sortRunning)return;
+  sortStop=false; sortRunning=true;
+  swaps=0; comps=0; sortStartTime=performance.now();
+  const algo=document.getElementById('algoSelect').value;
+  document.getElementById('algoDesc').textContent=ALGO_DESCS[algo]||'';
+  const spd=parseInt(document.getElementById('sortSpeed').value)||50;
+  const arr=[...sortArray];
+  if(algo==='bubble') await bubbleSort(arr,spd);
+  else if(algo==='selection') await selectionSort(arr,spd);
+  else if(algo==='insertion') await insertionSort(arr,spd);
+  else if(algo==='merge') { await mergeSort(arr,0,arr.length-1,spd); renderBars(arr,[],arr.map((_,i)=>i)); }
+  else if(algo==='quick') { await quickSort(arr,0,arr.length-1,spd); renderBars(arr,[],arr.map((_,i)=>i)); }
+  sortRunning=false;
+  if(!sortStop){ document.getElementById('algoTime').textContent=Math.round(performance.now()-sortStartTime)+'ms'; }
+}
+
+function stopSort(){ sortStop=true; sortRunning=false; }
+
+async function bubbleSort(arr,spd){
+  const n=arr.length;
+  for(let i=0;i<n-1;i++){
+    for(let j=0;j<n-i-1;j++){
+      if(sortStop)return;
+      comps++; updateSortStats();
+      if(arr[j]>arr[j+1]){
+        [arr[j],arr[j+1]]=[arr[j+1],arr[j]]; swaps++;
+        renderBars(arr,[j,j+1],Array.from({length:i},(_,k)=>n-1-k));
+        await sleep(spd);
+      }
+    }
+    renderBars(arr,[],Array.from({length:i+1},(_,k)=>n-1-k));
+  }
+  renderBars(arr,[],arr.map((_,i)=>i));
+}
+
+async function selectionSort(arr,spd){
+  const n=arr.length, sorted=[];
+  for(let i=0;i<n-1;i++){
+    let minIdx=i;
+    for(let j=i+1;j<n;j++){
+      if(sortStop)return;
+      comps++; updateSortStats();
+      renderBars(arr,[j,minIdx],sorted);
+      await sleep(spd);
+      if(arr[j]<arr[minIdx]) minIdx=j;
+    }
+    if(minIdx!==i){ [arr[i],arr[minIdx]]=[arr[minIdx],arr[i]]; swaps++; }
+    sorted.push(i);
+  }
+  renderBars(arr,[],arr.map((_,i)=>i));
+}
+
+async function insertionSort(arr,spd){
+  const n=arr.length;
+  for(let i=1;i<n;i++){
+    if(sortStop)return;
+    const key=arr[i]; let j=i-1;
+    while(j>=0&&arr[j]>key){
+      comps++; swaps++; arr[j+1]=arr[j]; j--;
+      renderBars(arr,[j+1,i],[]);
+      await sleep(spd);
+      updateSortStats();
+    }
+    arr[j+1]=key;
+  }
+  renderBars(arr,[],arr.map((_,i)=>i));
+}
+
+async function mergeSort(arr,l,r,spd){
+  if(l>=r||sortStop)return;
+  const m=Math.floor((l+r)/2);
+  await mergeSort(arr,l,m,spd);
+  await mergeSort(arr,m+1,r,spd);
+  await merge(arr,l,m,r,spd);
+}
+async function merge(arr,l,m,r,spd){
+  const left=arr.slice(l,m+1), right=arr.slice(m+1,r+1);
+  let i=0,j=0,k=l;
+  while(i<left.length&&j<right.length){
+    if(sortStop)return;
+    comps++;
+    if(left[i]<=right[j]) arr[k++]=left[i++];
+    else { arr[k++]=right[j++]; swaps++; }
+    renderBars(arr,[k-1],[]);
+    await sleep(spd*.3);
+    updateSortStats();
+  }
+  while(i<left.length) arr[k++]=left[i++];
+  while(j<right.length) arr[k++]=right[j++];
+}
+
+async function quickSort(arr,lo,hi,spd){
+  if(lo>=hi||sortStop)return;
+  const pi=await partition(arr,lo,hi,spd);
+  await quickSort(arr,lo,pi-1,spd);
+  await quickSort(arr,pi+1,hi,spd);
+}
+async function partition(arr,lo,hi,spd){
+  const pivot=arr[hi]; let i=lo-1;
+  for(let j=lo;j<hi;j++){
+    if(sortStop)return;
+    comps++;
+    renderBars(arr,[j,hi],[]);
+    await sleep(spd*.3);
+    if(arr[j]<=pivot){ i++; [arr[i],arr[j]]=[arr[j],arr[i]]; swaps++; }
+    updateSortStats();
+  }
+  [arr[i+1],arr[hi]]=[arr[hi],arr[i+1]];
+  return i+1;
+}
+
+generateArray();
+
+/* ═══════════════════════════════════════════════════
+   MODULE 4: LIVE EDITOR
+═══════════════════════════════════════════════════ */
+const TEMPLATES={
+  card:`<style>
+body{margin:0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f0f4ff}
+.card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 8px 40px rgba(0,0,0,.12);text-align:center;max-width:260px}
+.avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#7c6ff7,#06d6a0);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px}
+h2{margin:0 0 6px;font-size:1.1rem}
+p{color:#888;font-size:.85rem;margin:0 0 16px}
+.btn{background:#7c6ff7;color:#fff;border:none;border-radius:99px;padding:8px 22px;cursor:pointer;font-size:.85rem}
+.btn:hover{background:#5a4fd6}
+</style>
+<div class="card">
+  <div class="avatar">👨‍💻</div>
+  <h2>Jorge Contreras</h2>
+  <p>AI Developer · Full Stack</p>
+  <button class="btn">Connect</button>
+</div>`,
+  animation:`<style>
+body{margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#09090f;gap:20px}
+.box{width:60px;height:60px;border-radius:12px}
+.b1{background:#7c6ff7;animation:bounce 1s ease-in-out infinite}
+.b2{background:#06d6a0;animation:bounce 1s ease-in-out infinite .2s}
+.b3{background:#f72585;animation:bounce 1s ease-in-out infinite .4s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px) rotate(180deg)}}
+</style>
+<div class="box b1"></div>
+<div class="box b2"></div>
+<div class="box b3"></div>`,
+  grid:`<style>
+body{margin:0;padding:20px;background:#0f0f1a;font-family:sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.cell{background:linear-gradient(135deg,hsl(var(--h),60%,50%),hsl(calc(var(--h)+40),70%,60%));border-radius:10px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;transition:transform .2s}
+.cell:hover{transform:scale(1.1)}
+</style>
+<div class="grid" id="g"></div>
+<script>
+const emojis='🎨🎯🎲🎸🎹🎺🎻🎼🎭🎪🎫🎬🎮🎰🎱🎳🎵🎶'.split('');
+const g=document.getElementById('g');
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='cell';d.style.setProperty('--h',i*20);d.textContent=emojis[i];g.appendChild(d);}
+<\/script>`
+};
+
+function loadTemplate(name){
+  document.getElementById('codeEditor').value=TEMPLATES[name]||'';
+  runEditor();
+}
+
+function runEditor(){
+  const code=document.getElementById('codeEditor').value;
+  const frame=document.getElementById('previewFrame');
+  const doc=frame.contentDocument||frame.contentWindow.document;
+  doc.open(); doc.write(code); doc.close();
+}
+
+// Load default template
+document.getElementById('codeEditor').value=TEMPLATES.card;
+setTimeout(runEditor,100);
+
+/* ═══════════════════════════════════════════════════
+   MODULE 5: DATA STRUCTURES
+═══════════════════════════════════════════════════ */
+let dsMode='stack';
+let stackData=[], queueData=[], linkedData=[], bstData=[];
+
+function setDS(mode,btn){
+  dsMode=mode;
+  document.querySelectorAll('.ds-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDS();
+}
+
+function dsPush(){
+  const v=document.getElementById('dsInput').value.trim();
+  if(!v)return;
+  const num=isNaN(v)?v:+v;
+  if(dsMode==='stack') stackData.push(num);
+  else if(dsMode==='queue') queueData.push(num);
+  else if(dsMode==='linked') linkedData.push(num);
+  else if(dsMode==='bst') bstInsert(num);
+  document.getElementById('dsInput').value='';
+  renderDS();
+  toast(`Added ${num}!`,'➕');
+}
+
+function dsPop(){
+  let val;
+  if(dsMode==='stack') val=stackData.pop();
+  else if(dsMode==='queue') val=queueData.shift();
+  else if(dsMode==='linked') val=linkedData.pop();
+  else if(dsMode==='bst'){ bstData.pop(); val='last'; }
+  if(val!==undefined) toast(`Removed: ${val}`,'➖');
+  renderDS();
+}
+
+function dsClear(){
+  if(dsMode==='stack') stackData=[];
+  else if(dsMode==='queue') queueData=[];
+  else if(dsMode==='linked') linkedData=[];
+  else bstData=[];
+  renderDS();
+}
+
+function dsSearch(){
+  const v=document.getElementById('dsInput').value.trim();
+  if(!v)return;
+  const arr=dsMode==='stack'?stackData:dsMode==='queue'?queueData:linkedData;
+  const idx=arr.indexOf(isNaN(v)?v:+v);
+  const info=document.getElementById('dsInfo');
+  if(idx>=0){ info.textContent=`Found at index ${idx} ✓`; info.style.color='var(--accent3)'; }
+  else { info.textContent=`Not found ✗`; info.style.color='var(--hot)'; }
+  setTimeout(()=>info.textContent='',2000);
+}
+
+// Simple BST stored as sorted array for display
+let bstRoot=null;
+function bstInsert(val){
+  bstData.push(val);
+  bstData.sort((a,b)=>a-b);
+}
+
+function renderDS(){
+  const vis=document.getElementById('dsVisual');
+  vis.innerHTML='';
+  let arr=dsMode==='stack'?[...stackData].reverse():dsMode==='queue'?queueData:dsMode==='linked'?linkedData:bstData;
+  if(!arr.length){ vis.innerHTML='<span class="ds-empty">Empty — add some values!</span>'; return; }
+
+  if(dsMode==='stack'){
+    arr.forEach((v,i)=>{
+      const n=document.createElement('div');
+      n.className='ds-node'+(i===0?' head':'');
+      n.textContent=v;
+      if(i===0){ const lbl=document.createElement('span'); lbl.style.cssText='position:absolute;top:-18px;font-size:.55rem;color:var(--accent3);font-family:var(--mono)';lbl.textContent='TOP'; n.appendChild(lbl); }
+      vis.appendChild(n);
+    });
+    vis.style.flexDirection='column';
+  } else if(dsMode==='queue'){
+    vis.style.flexDirection='row';
+    arr.forEach((v,i)=>{
+      const n=document.createElement('div');
+      n.className='ds-node'+(i===0?' head':i===arr.length-1?' tail':'');
+      n.textContent=v;
+      vis.appendChild(n);
+      if(i<arr.length-1){ const a=document.createElement('div'); a.className='ds-arrow'; a.textContent='→'; vis.appendChild(a); }
+    });
+  } else if(dsMode==='linked'){
+    vis.style.flexDirection='row';
+    arr.forEach((v,i)=>{
+      const n=document.createElement('div');
+      n.className='ds-node';
+      n.innerHTML=`${v}<span style="font-size:.55rem;color:var(--muted);display:block">next→</span>`;
+      vis.appendChild(n);
+      if(i<arr.length-1){ const a=document.createElement('div'); a.className='ds-arrow'; a.textContent='→'; vis.appendChild(a); }
+    });
+    const nil=document.createElement('div');
+    nil.className='ds-node';
+    nil.style.borderColor='var(--muted)';
+    nil.style.color='var(--muted)';
+    nil.textContent='null';
+    vis.appendChild(nil);
+  } else {
+    // BST — show as simple sorted nodes with level indicators
+    vis.style.flexDirection='row';
+    arr.forEach(v=>{
+      const n=document.createElement('div');
+      n.className='ds-node';
+      n.textContent=v;
+      vis.appendChild(n);
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   MODULE 6: API EXPLORER
+═══════════════════════════════════════════════════ */
+async function fetchAPI(type){
+  const result=document.getElementById('apiResult');
+  const status=document.getElementById('apiStatus');
+  const extra=document.getElementById('apiExtra');
+  const dot=document.getElementById('statusDot');
+  const stxt=document.getElementById('statusText');
+
+  result.textContent='// Fetching...';
+  status.style.display='flex';
+  dot.className='status-dot status-loading';
+  stxt.textContent='Loading...';
+  extra.innerHTML='';
+
+  const t0=performance.now();
+  const endpoints={
+    joke:  {url:'https://icanhazdadjoke.com/api',opts:{headers:{Accept:'application/json'}}},
+    fact:  {url:'https://uselessfacts.jsph.pl/api/v2/facts/random?language=en',opts:{}},
+    dog:   {url:'https://dog.ceo/api/breeds/image/random',opts:{}},
+    ip:    {url:'https://ipapi.co/json/',opts:{}},
+    uuid:  {url:'https://httpbin.org/uuid',opts:{}},
+  };
+
+  try{
+    const {url,opts}=endpoints[type];
+    const res=await fetch(url,opts);
+    const data=await res.json();
+    const elapsed=Math.round(performance.now()-t0);
+
+    result.textContent=JSON.stringify(data,null,2);
+    dot.className='status-dot status-ok';
+    stxt.textContent=`${res.status} ${res.statusText} · ${elapsed}ms`;
+    dot.style.background='var(--accent3)';
+
+    // Show special UI for certain endpoints
+    if(type==='joke') extra.innerHTML=`<div style="font-size:1rem;font-weight:600;color:var(--text)">"${data.joke||'...'}"</div>`;
+    if(type==='dog'&&data.message) extra.innerHTML=`<img src="${data.message}" style="max-height:120px;border-radius:8px;object-fit:cover"/>`;
+    if(type==='fact') extra.innerHTML=`<div style="font-size:.9rem;color:var(--muted2);font-style:italic">"${data.text||'...'}"</div>`;
+
+    toast(`Fetched in ${elapsed}ms`,'🌐');
+  }catch(err){
+    result.textContent=`// Error: ${err.message}`;
+    dot.className='status-dot status-err';
+    stxt.textContent='Request failed';
+    toast('Fetch failed','⚠️');
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   MODULE 7: CSS ANIMATIONS
+═══════════════════════════════════════════════════ */
+const ANIM_CSS={
+  spin:`@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.element {
+  animation: spin 2s linear infinite;
+}`,
+  'pulse-scale':`@keyframes pulse-scale {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.3); }
+}
+.element {
+  animation: pulse-scale 1.5s ease-in-out infinite;
+}`,
+  shake:`@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-8px); }
+  75%       { transform: translateX(8px); }
+}
+.element {
+  animation: shake 0.8s ease-in-out infinite;
+}`,
+  morph:`@keyframes morph {
+  0%, 100% { border-radius: 10px; }
+  33%       { border-radius: 50%; }
+  66%       { border-radius: 10px 50%; }
+}
+.element {
+  animation: morph 3s ease-in-out infinite;
+}`,
+  rainbow:`@keyframes rainbow {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+.element {
+  animation: rainbow 3s linear infinite;
+}`,
+  bounce3d:`@keyframes bounce3d {
+  0%, 100% { transform: translateY(0) rotateX(0); }
+  50%       { transform: translateY(-16px) rotateX(20deg); }
+}
+.element {
+  animation: bounce3d 1.2s ease-in-out infinite;
+}`,
+  glitch:`@keyframes glitch {
+  0%, 100% { transform: translate(0); filter: none; }
+  20% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+  40% { transform: translate(3px, -1px); filter: hue-rotate(180deg); }
+  60% { transform: translate(-2px, 2px); }
+}
+.element {
+  animation: glitch 2s steps(1) infinite;
+}`,
+  flip3d:`@keyframes flip3d {
+  0%, 100% { transform: rotateY(0); }
+  50%       { transform: rotateY(180deg); }
+}
+.element {
+  animation: flip3d 2s ease-in-out infinite;
+}`,
+};
+
+function copyAnim(name){
+  navigator.clipboard?.writeText(ANIM_CSS[name]||'').then(()=>toast(`Copied ${name} CSS!`,'📋'));
+}
+
+/* ═══════════════════════════════════════════════════
+   MODULE 8: NOTES (localStorage)
+═══════════════════════════════════════════════════ */
+let notes=JSON.parse(localStorage.getItem('jc_notes')||'[]');
+let activeNoteId=null;
+
+function saveToStorage(){ localStorage.setItem('jc_notes',JSON.stringify(notes)); }
+
+function renderNotesList(){
+  const list=document.getElementById('notesList');
+  list.innerHTML='';
+  notes.forEach(n=>{
+    const item=document.createElement('div');
+    item.className='note-item'+(n.id===activeNoteId?' active':'');
+    item.innerHTML=`
+      <div>
+        <div class="note-item-title">${escH(n.title||'Untitled')}</div>
+        <div class="note-item-preview">${escH(n.body||'').slice(0,60)}</div>
+      </div>
+      <div class="note-item-date">${new Date(n.updated).toLocaleDateString()}</div>`;
+    item.onclick=()=>selectNote(n.id);
+    list.appendChild(item);
+  });
+  document.getElementById('noteCount').textContent=`${notes.length} note${notes.length!==1?'s':''}`;
+}
+
+function selectNote(id){
+  activeNoteId=id;
+  const n=notes.find(x=>x.id===id);
+  if(!n)return;
+  document.getElementById('noteTitleInp').value=n.title||'';
+  document.getElementById('noteBodyInp').value=n.body||'';
+  document.getElementById('saveStatus').textContent=`Last saved: ${new Date(n.updated).toLocaleTimeString()}`;
+  renderNotesList();
+}
+
+function newNote(){
+  const n={id:Date.now(),title:'New Note',body:'',updated:Date.now()};
+  notes.unshift(n);
+  saveToStorage();
+  renderNotesList();
+  selectNote(n.id);
+  toast('New note created','📝');
+}
+
+function saveNote(){
+  if(!activeNoteId)return;
+  const n=notes.find(x=>x.id===activeNoteId);
+  if(!n)return;
+  n.title=document.getElementById('noteTitleInp').value;
+  n.body=document.getElementById('noteBodyInp').value;
+  n.updated=Date.now();
+  saveToStorage();
+  renderNotesList();
+  document.getElementById('saveStatus').textContent=`Saved at ${new Date().toLocaleTimeString()} ✓`;
+  toast('Note saved!','💾');
+}
+
+function deleteNote(){
+  if(!activeNoteId)return;
+  notes=notes.filter(n=>n.id!==activeNoteId);
+  activeNoteId=null;
+  saveToStorage();
+  renderNotesList();
+  document.getElementById('noteTitleInp').value='';
+  document.getElementById('noteBodyInp').value='';
+  document.getElementById('saveStatus').textContent='Note deleted.';
+  toast('Note deleted','🗑');
+}
+
+let autoSaveTimer=null;
+function autoSave(){
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer=setTimeout(()=>{
+    if(activeNoteId) saveNote();
+  },800);
+}
+
+function escH(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Init notes
+if(notes.length===0){ newNote(); }
+else { renderNotesList(); selectNote(notes[0].id); }
+
+/* ═══════════════════════════════════════════════════
+   TERMINAL EMULATOR
+═══════════════════════════════════════════════════ */
+const COMMANDS={
+  help:()=>`Available commands:
+  about       — About Jorge
+  skills      — List tech skills
+  projects    — List projects
+  date        — Current date & time
+  calc <expr> — Evaluate math (e.g. calc 2+2*3)
+  echo <text> — Print text
+  clear       — Clear terminal
+  joke        — Random dad joke
+  coin        — Flip a coin
+  dice        — Roll a 6-sided die
+  color       — Random hex color`,
+  about:()=>`Jorge Contreras — AI Developer
+IBM AI Developer Professional Certificate
+Skills: HTML · CSS · JS · Python · React · Node.js
+Building user-centric apps & AI solutions.`,
+  skills:()=>`Frontend:  HTML5 ████████░░ 85%
+              CSS3   ████████░░ 82%
+              JS     ████████░░ 80%
+              React  ███████░░░ 72%
+Backend:   Python ███████░░░ 75%
+              Node   ████████░░ 78%`,
+  projects:()=>`1. Community Library Portal
+2. Simple Weather Application
+3. Restaurant Review Platform
+4. High-Yield Savings Calculator`,
+  date:()=>new Date().toString(),
+  coin:()=>Math.random()<.5?'🪙 Heads!':'🪙 Tails!',
+  dice:()=>`🎲 You rolled: ${Math.floor(Math.random()*6)+1}`,
+  color:()=>{ const h='#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0'); return `Random color: ${h} <span style="display:inline-block;width:12px;height:12px;background:${h};border-radius:2px;vertical-align:middle;margin-left:4px"></span>`; },
+  joke:()=>{
+    const jokes=['Why do Java developers wear glasses? Because they don\'t C#.','A SQL query walks into a bar, walks up to two tables and asks... "Can I join you?"','Why do programmers prefer dark mode? Because light attracts bugs.','How many programmers does it take to change a light bulb? None, that\'s a hardware problem.'];
+    return jokes[Math.floor(Math.random()*jokes.length)];
+  }
+};
+
+let termHistory=[], termHistIdx=-1;
+
+function handleTerminal(e){
+  const inp=document.getElementById('termInput');
+  if(e.key==='ArrowUp'){ if(termHistIdx<termHistory.length-1){ termHistIdx++; inp.value=termHistory[termHistIdx]; } e.preventDefault(); }
+  if(e.key==='ArrowDown'){ if(termHistIdx>0){ termHistIdx--; inp.value=termHistory[termHistIdx]; } else { termHistIdx=-1; inp.value=''; } e.preventDefault(); }
+  if(e.key!=='Enter')return;
+  const cmd=inp.value.trim();
+  if(!cmd)return;
+  termHistory.unshift(cmd); termHistIdx=-1;
+  inp.value='';
+  addTermLine(cmd,'cmd');
+  execCommand(cmd);
+}
+
+function addTermLine(text,type='out'){
+  const body=document.getElementById('termBody');
+  const div=document.createElement('div');
+  div.className='t-line';
+  if(type==='cmd') div.innerHTML=`<span class="t-prompt">$</span><span class="t-cmd">${escH(text)}</span>`;
+  else if(type==='err') div.innerHTML=`<span class="t-err">${text}</span>`;
+  else div.innerHTML=`<span class="t-out">${text}</span>`;
+  body.appendChild(div);
+  body.scrollTop=body.scrollHeight;
+}
+
+function execCommand(raw){
+  const [cmd,...args]=raw.trim().split(' ');
+  const arg=args.join(' ');
+  if(cmd==='clear'){ document.getElementById('termBody').innerHTML=''; return; }
+  if(cmd==='echo'){ addTermLine(escH(arg)); return; }
+  if(cmd==='calc'){
+    try{
+      const res=Function('"use strict";return('+arg+')')();
+      addTermLine(`= ${res}`);
+    }catch{ addTermLine('Error: invalid expression','err'); }
+    return;
+  }
+  if(COMMANDS[cmd]){ addTermLine(COMMANDS[cmd]()); }
+  else{ addTermLine(`Command not found: ${escH(cmd)}. Type 'help' for options.`,'err'); }
+}
+
+/* ═══════════════════════════════════════════════════
+   SKILLS SECTION
+═══════════════════════════════════════════════════ */
+const SKILLS=[
+  {name:'HTML5',pct:85},{name:'CSS3',pct:82},{name:'JavaScript',pct:80},
+  {name:'React',pct:72},{name:'Node.js',pct:78},{name:'Python',pct:75},
+  {name:'Java',pct:70},{name:'REST APIs',pct:80},{name:'Git',pct:82},
+  {name:'AI/ML',pct:68},{name:'SQL',pct:65},{name:'Responsive Design',pct:88},
+];
+
+const wrap=document.getElementById('skillsWrap');
+SKILLS.forEach(s=>{
+  const d=document.createElement('div');
+  d.className='skill-row';
+  d.innerHTML=`<div class="skill-top"><span class="skill-name">${s.name}</span><span class="skill-pct">${s.pct}%</span></div><div class="skill-track"><div class="skill-fill" style="--w:${s.pct/100}"></div></div>`;
+  wrap.appendChild(d);
+});
+
+// Animate skill bars on scroll
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-row').forEach((row,i)=>{
+        setTimeout(()=>row.classList.add('vis'),i*60);
+      });
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+skillObs.observe(wrap);
+
+/* ═══════════════════════════════════════════════════
+   FINAL INIT
+═══════════════════════════════════════════════════ */
+// Active nav highlight
+const sections=document.querySelectorAll('section[id]');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-links a').forEach(a=>{
+        a.style.color=a.getAttribute('href')==='#'+e.target.id?'var(--accent2)':'';
+      });
+    }
+  });
+},{threshold:.4});
+sections.forEach(s=>navObs.observe(s));
+</script>
+</body>
+</html>
